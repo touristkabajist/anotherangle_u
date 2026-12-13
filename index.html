@@ -4,16 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>甜芯的魔法屋</title>
+<link rel="preload" as="image" href="bg.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/ttf" href="lishu_cn.ttf" crossorigin>
 <style>
+  /* 字体策略：中文（含中文标点）一律隶书，英文/数字/西文标点一律 Eternal；
+     unicode-range 按字符自动分流，纯英文元素再显式指定 Eternal 作双保险 */
   @font-face {
     font-family: 'LiShu';
-    src: url('lishu.ttf') format('truetype');
+    src: url('lishu_cn.ttf') format('truetype');
     font-display: swap;
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
   }
   @font-face {
     font-family: 'Eternal';
     src: url('eternal.woff') format('woff');
     font-display: swap;
+    unicode-range: U+0000-024F, U+2000-206F, U+20A0-20CF, U+2100-214F;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,7 +28,7 @@
     width: 100%; height: 100%;
     overflow: hidden;
     background: #0b0f14;
-    font-family: 'LiShu', 'STLiti', 'LiSu', serif;
+    font-family: 'LiShu', 'Eternal', serif;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -72,7 +78,7 @@
     pointer-events: none;
   }
   .title h1 {
-    font-family: 'LiShu', serif;
+    font-family: 'LiShu', 'Eternal', serif;
     font-size: 76px;
     font-weight: 400;
     letter-spacing: 14px;
@@ -84,7 +90,7 @@
   }
   .title .sub {
     margin-top: 8px;
-    font-family: 'Eternal', 'LiShu', serif;
+    font-family: 'Eternal', serif;
     font-size: 32px;
     letter-spacing: 4px;
     color: #f6dfa8;
@@ -194,7 +200,7 @@
   .orb-unit:hover .orb-img { filter: drop-shadow(0 0 30px rgba(255,205,100,.95)); }
   .orb-label {
     margin-top: 8px;
-    font-family: 'LiShu', serif;
+    font-family: 'LiShu', 'Eternal', serif;
     font-size: 32px;
     letter-spacing: 4px;
     color: #ffdf9a;
@@ -209,6 +215,14 @@
   .orb-unit:hover .orb-label {
     color: #fff3cf;
     text-shadow: 0 0 26px rgba(255,210,110,1), 0 2px 2px rgba(0,0,0,.9);
+  }
+  .orb-label .orb-small {
+    display: block;
+    margin-top: 4px;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: #ffe6b0;
+    text-shadow: 0 0 12px rgba(255,180,60,.95), 0 1px 2px rgba(0,0,0,.95);
   }
   .orb-frame { position: absolute; inset: -10px -6px 2px; pointer-events: none; z-index: -1; }
 
@@ -233,7 +247,7 @@
   }
   .intro-orb img { width: 100%; height: 100%; animation: spin 22s linear infinite; }
   .intro-title {
-    font-family: 'LiShu', serif;
+    font-family: 'LiShu', 'Eternal', serif;
     font-size: 104px;
     letter-spacing: 18px;
     line-height: 1.15;
@@ -244,7 +258,7 @@
   }
   .intro-sub {
     margin-top: 30px;
-    font-family: 'LiShu', serif;
+    font-family: 'LiShu', 'Eternal', serif;
     font-size: 40px;
     letter-spacing: 12px;
     color: #f7e3b4;
@@ -254,7 +268,7 @@
   .intro-hint {
     position: absolute; bottom: 120px; left: 0; right: 0;
     text-align: center;
-    font-family: 'LiShu', serif;
+    font-family: 'LiShu', 'Eternal', serif;
     font-size: 30px;
     letter-spacing: 8px;
     color: #f3dca6;
@@ -262,7 +276,7 @@
     animation: pulseHint 2.2s ease-in-out infinite;
     z-index: 2;
   }
-  .intro-hint small { display: block; font-size: 20px; letter-spacing: 5px; opacity: .7; margin-top: 12px; }
+  .intro-hint small { display: block; font-family: 'Eternal', serif; font-size: 20px; letter-spacing: 5px; opacity: .7; margin-top: 12px; }
 
   /* ---------- 关键帧 ---------- */
   @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
@@ -285,7 +299,7 @@
 
 <div id="stage">
   <!-- 背景 -->
-  <img class="bg" src="bg.png" alt="">
+  <img class="bg" src="bg.webp" alt="">
   <div class="bg-veil"></div>
   <div class="particles" id="particles"></div>
 
@@ -293,7 +307,7 @@
   <div class="title">
     <h1>甜芯的魔法屋</h1>
     <div class="ornament"><i></i><b>✦</b><i></i></div>
-    <div class="sub">Daisy's Magic House</div>
+    <div class="sub" lang="en">Daisy's Magic House</div>
   </div>
 
   <!-- 中央展台 -->
@@ -302,9 +316,9 @@
       <div class="frame-inner">
         <div class="slides" id="slides">
           <!-- 默认：selfintro.mp4 循环播放，闭眼画面会额外定格停留 -->
-          <video id="mainVideo" class="slide slide-video active" src="selfintro.mp4" muted loop playsinline preload="auto"></video>
+          <video id="mainVideo" class="slide slide-video active" src="selfintro_lite.mp4" muted loop playsinline preload="metadata"></video>
           <!-- 金球悬停时播放 -->
-          <video id="altVideo" class="slide slide-video" src="selfintro1.mp4" muted loop playsinline preload="metadata"></video>
+          <video id="altVideo" class="slide slide-video" data-src="selfintro1_lite.mp4" muted loop playsinline preload="none"></video>
         </div>
         <div class="dots" id="dots"></div>
       </div>
@@ -316,14 +330,14 @@
 
   <!-- 进入字幕层 -->
   <div id="intro">
-    <img class="intro-bg" src="bg.png" alt="">
+    <img class="intro-bg" src="bg.webp" alt="">
     <div class="intro-veil"></div>
     <div class="intro-content">
-      <div class="intro-orb"><img src="orb.png" alt=""></div>
+      <div class="intro-orb"><img src="orb.webp" alt=""></div>
       <div class="intro-title">欢迎来到甜芯的魔法屋</div>
       <div class="intro-sub">踏入这里，愿魔法与美好常伴你左右</div>
     </div>
-    <div class="intro-hint">点击屏幕任意位置进入<small>CLICK ANYWHERE TO ENTER</small></div>
+    <div class="intro-hint">点击屏幕任意位置进入<small lang="en">CLICK ANYWHERE TO ENTER</small></div>
   </div>
 </div>
 
@@ -335,11 +349,11 @@
      ============================================================ */
   const ORBS = [
     // 左侧（示例：可替换 url 为你的真实站外链接）
-    { side: 'left',  top: 330, label: '星辰运势', url: 'https://touristkabajist.github.io/Tarot_static_hy/' },
-    { side: 'left',  top: 620, label: '魔法相册', url: 'https://touristkabajist.github.io/Tarot_static_hy/' },
+    { side: 'left',  top: 330, label: '时空隧道', url: 'https://touristkabajist.github.io/4DPacMan/' },
+    { side: 'left',  top: 620, label: '韩语学习<br><span class="orb-small">建立在母语基础上的</span>', url: 'https://touristkabajist.github.io/Learn2speakKoreanIn1Week/' },
     // 右侧（已放入用户给的示例站点）
     { side: 'right', top: 330, label: '塔罗占卜', url: 'https://touristkabajist.github.io/Tarot_static_hy/' },
-    { side: 'right', top: 620, label: '关于甜芯', url: 'https://touristkabajist.github.io/Tarot_static_hy/' }
+    { side: 'right', top: 620, label: '关于甜芯', url: 'aboutDaisy.html' }
   ];
 
   /* ---------- 生成金球 ---------- */
@@ -359,7 +373,7 @@
     a.innerHTML =
       '<div class="orb-visual">' +
         '<div class="orb-halo"></div>' +
-        '<div class="orb-spin"><img class="orb-img" src="orb.png" alt=""></div>' +
+        '<div class="orb-spin"><img class="orb-img" src="orb.webp" alt=""></div>' +
       '</div>' +
       '<div class="orb-label">' + o.label + '</div>';
     orbsBox.appendChild(a);
@@ -367,7 +381,7 @@
 
   /* ---------- 漂浮光点 ---------- */
   const pbox = document.getElementById('particles');
-  for (let i = 0; i < 34; i++) {
+  for (let i = 0; i < 24; i++) {
     const p = document.createElement('span');
     p.className = 'particle';
     const size = 3 + Math.random() * 5;
@@ -429,7 +443,8 @@
     mainVideo.pause();
     mainVideo.classList.remove('active');
     altVideo.classList.add('active');
-    altVideo.currentTime = 0;
+    if (!altVideo.src) { altVideo.src = altVideo.dataset.src; altVideo.load(); }  // 首次悬停才加载
+    try { altVideo.currentTime = 0; } catch(e) {}
     altVideo.play().catch(()=>{});
   }
   function exitOrbMode() {
