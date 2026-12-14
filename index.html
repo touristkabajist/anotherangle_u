@@ -73,9 +73,15 @@
     position: absolute;
     top: 22px; left: 50%;
     transform: translateX(-50%);
-    z-index: 6;
+    z-index: 30;              /* 置于视频与金球之上，始终可见 */
     text-align: center;
     pointer-events: none;
+  }
+  .title::before {
+    content: ''; position: absolute; left: 50%; top: -46px;
+    transform: translateX(-50%);
+    width: 1180px; height: 300px; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 22%, rgba(6,10,8,.82) 0%, rgba(6,10,8,.48) 48%, rgba(6,10,8,0) 74%);
   }
   .title h1 {
     font-family: 'LiShu', 'Eternal', serif;
@@ -86,7 +92,7 @@
     background: linear-gradient(180deg, #fff7dd 0%, #ffdf92 42%, #e8a93c 100%);
     -webkit-background-clip: text; background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 2px 0 rgba(90,50,0,.55)) drop-shadow(0 0 24px rgba(255,190,80,.55));
+    filter: drop-shadow(0 2px 0 rgba(90,50,0,.55)) drop-shadow(0 0 24px rgba(255,190,80,.55)) drop-shadow(0 3px 10px rgba(0,0,0,.95));
   }
   .title .sub {
     margin-top: 8px;
@@ -94,7 +100,7 @@
     font-size: 32px;
     letter-spacing: 4px;
     color: #f6dfa8;
-    text-shadow: 0 0 14px rgba(255,190,80,.6);
+    text-shadow: 0 0 14px rgba(255,190,80,.6), 0 2px 8px rgba(0,0,0,.95);
     opacity: .95;
   }
   .title .ornament {
@@ -110,32 +116,22 @@
   /* ---------- 中央多媒体展台 ---------- */
   .showcase {
     position: absolute;
-    left: 50%; top: 52%;
+    left: 50%; top: 50%;
     transform: translate(-50%, -50%);
-    width: 620px; height: 822px;
+    width: 868px; height: 1152px;   /* 与网页（设计画布）同高 */
     z-index: 5;
   }
   .frame {
     position: absolute; inset: 0;
-    border-radius: 24px;
-    padding: 12px;
-    background: linear-gradient(145deg, rgba(255,222,150,.92), rgba(180,120,40,.85) 40%, rgba(255,224,160,.9));
-    box-shadow:
-      0 0 0 2px rgba(120,70,10,.55),
-      0 0 46px rgba(255,190,80,.55),
-      0 26px 70px rgba(0,0,0,.6),
-      inset 0 0 18px rgba(255,240,200,.8);
+    padding: 0; border: none; background: none; box-shadow: none;
   }
-  .frame::before {
-    /* 内圈细金线 */
-    content: ''; position: absolute; inset: 22px;
-    border: 1px solid rgba(255,225,160,.7);
-    border-radius: 14px; pointer-events: none; z-index: 4;
-  }
+  .frame::before { display: none; }  /* 去掉金色内框线 */
   .frame-inner {
     position: relative; width: 100%; height: 100%;
-    border-radius: 14px; overflow: hidden;
-    background: radial-gradient(circle at 50% 40%, #2a2f24, #0d110d 78%);
+    overflow: hidden;
+    /* 四周柔化：边缘渐隐到花墙背景，不生硬裁切 */
+    -webkit-mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 62%, rgba(0,0,0,.85) 78%, rgba(0,0,0,.25) 92%, transparent 100%);
+    mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 62%, rgba(0,0,0,.85) 78%, rgba(0,0,0,.25) 92%, transparent 100%);
   }
   .slides { position: absolute; inset: 0; }
   .slide {
