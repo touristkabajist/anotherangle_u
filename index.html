@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>甜芯的魔法屋</title>
-<link rel="preload" as="image" href="bg.webp" fetchpriority="high">
-<link rel="preload" as="font" type="font/ttf" href="lishu_cn.ttf" crossorigin>
+<link rel="preload" as="image" href="bg_lite.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff" href="lishu_cn.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="eternal.woff" crossorigin>
 <style>
   /* 字体策略：中文（含中文标点）一律隶书，英文/数字/西文标点一律 Eternal；
-     unicode-range 按字符自动分流，纯英文元素再显式指定 Eternal 作双保险 */
+     unicode-range 按字符自动分流；纯英文元素显式 Eternal，纯中文元素显式 LiShu */
   @font-face {
     font-family: 'LiShu';
-    src: url('lishu_cn.ttf') format('truetype');
+    src: url('lishu_cn.woff') format('woff'), url('lishu_cn.ttf') format('truetype');
     font-display: swap;
     unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
   }
@@ -295,7 +296,7 @@
 
 <div id="stage">
   <!-- 背景 -->
-  <img class="bg" src="bg.webp" alt="">
+  <img class="bg" src="bg_lite.webp" alt="" decoding="async">
   <div class="bg-veil"></div>
   <div class="particles" id="particles"></div>
 
@@ -326,10 +327,10 @@
 
   <!-- 进入字幕层 -->
   <div id="intro">
-    <img class="intro-bg" src="bg.webp" alt="">
+    <img class="intro-bg" src="bg_lite.webp" alt="" decoding="async">
     <div class="intro-veil"></div>
     <div class="intro-content">
-      <div class="intro-orb"><img src="orb.webp" alt=""></div>
+      <div class="intro-orb"><img src="orb_lite.webp" alt=""></div>
       <div class="intro-title">欢迎来到甜芯的魔法屋</div>
       <div class="intro-sub">踏入这里，愿魔法与美好常伴你左右</div>
     </div>
@@ -349,7 +350,7 @@
     { side: 'left',  top: 620, label: '韩语学习<br><span class="orb-small">建立在母语基础上的</span>', url: 'https://touristkabajist.github.io/Learn2speakKoreanIn1Week/' },
     // 右侧（已放入用户给的示例站点）
     { side: 'right', top: 330, label: '塔罗占卜', url: 'https://touristkabajist.github.io/Tarot_static_hy/' },
-    { side: 'right', top: 620, label: '关于甜芯', url: 'aboutDaisy.html' }
+    { side: 'right', top: 620, label: '关于甜芯', url: 'aboutDaisyV0.html' }
   ];
 
   /* ---------- 生成金球 ---------- */
@@ -369,7 +370,7 @@
     a.innerHTML =
       '<div class="orb-visual">' +
         '<div class="orb-halo"></div>' +
-        '<div class="orb-spin"><img class="orb-img" src="orb.webp" alt=""></div>' +
+        '<div class="orb-spin"><img class="orb-img" src="orb_lite.webp" alt=""></div>' +
       '</div>' +
       '<div class="orb-label">' + o.label + '</div>';
     orbsBox.appendChild(a);
